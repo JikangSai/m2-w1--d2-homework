@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>  
+<title>My Second Web Page</title>
+<link rel="stylesheet" href="demo.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+$(document).ready(function() {
+   $("#btn").click(function() {
+     $.getJSON("data.json", function(d) {
+       var $t = $("table").empty();
+       $t.append("<caption>" + d.title + "</caption>");
+       var thead = "<thead><tr><th>" + d.heading + "</th><th>" + d.head1 + "</th><th>" + d.head2 + "</th><th>" + d.head3 + "</th><th>" + d.head4 + "</th></tr></thead>";
+       $t.append(thead);
+       var tbody = "<tbody>";
+       tbody += "<tr><th>" + d.subheadcal + "</th><td>" + d.cal1 + "</td><td>" + d.cal2 + "</td><td>" + d.cal3 + "</td><td>" + d.cal4 + "</td></tr>";
+       tbody += "<tr><th>" + d.subheadfat + "</th><td>" + d.fat1 + "</td><td>" + d.fat2 + "</td><td>" + d.fat3 + "</td><td>" + d.fat4 + "</td></tr>";
+       tbody += "</tbody>";
+       $t.append(tbody);
+       var tfoot = "<tfoot><tr><th>" + d.subheadven + "</th><td>" + d.ven1 + "</td><td>" + d.ven2 + "</td><td>" + d.ven3 + "</td><td>" + d.ven4 + "</td></tr></tfoot>";
+       $t.append(tfoot);
+     });
+   });
+});
+</script>
+</head> 	
+<body>
+<div id="container">
+<header>My Web Site Brand</header>
+<nav>
+	<ul>
+    <li><a href="js-demo2.html">Home</a></li>
+    <li><a href="js-demo2b.html">About</a></li>
+    <li><a href="js-demo2d.html">Gallery</a></li>
+    <li><a href="js-demo2c.html">Contact</a></li>
+	</ul>
+</nav>
+<main>
+  <h1>My Second Heading</h1>
+  <p>My Second paragraph.</p>
+  <table></table>
+  <input type="button" id="btn" value="Load Data" style="margin-top:20px;" />
+</main>
+<footer>&copy; Copyright 2020</footer>
+</div>
+</body>
+</html>
